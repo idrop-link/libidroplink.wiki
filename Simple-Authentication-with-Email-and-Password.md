@@ -1,6 +1,8 @@
 The following code represents a simple authentication flow given a users email and password.
 
 ```
+int main(int argc, char **argv)
+{
     char *base,
          *id,
          *token;
@@ -31,6 +33,9 @@ The following code represents a simple authentication flow given a users email a
     token = get_auth_token_for_id(base, id, "foo@bar.de", "foobar", err);
 
     printf("token for id `%s`:\n%s\n", id, token);
+
+    return 0;
+}
 ```
 
 **Note:** The credentials are fictional, they won't work.
