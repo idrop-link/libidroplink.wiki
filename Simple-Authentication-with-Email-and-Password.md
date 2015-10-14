@@ -7,9 +7,9 @@ int main(int argc, char **argv)
          *id,
          *token;
 
-    /* part 1: allocate the error struct that holds further information if
-       anything unexpected happens (one of the functions returns NULL). */
-    struct error *err = malloc(sizeof(struct error));
+    /* part 1: the error struct holds further information if anything
+       unexpected happens (one of the functions returns NULL). */
+    struct error err;
 
     /* part 2: this is the base URL of the drop.link installation at the
        project's website itself. we can't know where the installation is,
@@ -20,7 +20,7 @@ int main(int argc, char **argv)
        credentials. so we need to fetch the id for the user with
        the email `foo@bar.de` (completely fictional!) to allow
        subsequent API calls for that user */
-    id = get_id_for_email(base, "foo@bar.de", "foobar", err);
+    id = get_id_for_email(base, "foo@bar.de", "foobar", &err);
     
     /* error handling for the function above is omitted for clarity. in
        reality you *should* check if id is NULL! */
@@ -30,7 +30,7 @@ int main(int argc, char **argv)
        be careful about the token though
        as if the token, email and id are compromised, the "attacker"
        would've have access to the users data!
-    token = get_auth_token_for_id(base, id, "foo@bar.de", "foobar", err);
+    token = get_auth_token_for_id(base, id, "foo@bar.de", "foobar", &err);
 
     printf("token for id `%s`:\n%s\n", id, token);
 
